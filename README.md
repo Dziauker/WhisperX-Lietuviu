@@ -47,6 +47,7 @@ Sukuriami `<pavadinimas>_replikos.txt` (`[vv:mm:ss] KALBĖTOJAS_N: tekstas`), `.
 
 Vardai, vietovės ir terminai, po vieną eilutėje (`#` – komentaras). Jie perduodami modeliui kaip
 užuomina, todėl dažniau atpažįstami teisingai. Naudoja ir `transcribe.py`, ir `interviu.py`.
+Failas į git nekeliamas (jame tikri vardai) – pradžiai nukopijuokite `zodynas.pvz.txt` į `zodynas.txt`.
 
 ## Pastabos
 

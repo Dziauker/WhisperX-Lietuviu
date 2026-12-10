@@ -1,0 +1,9 @@
+# Pavyzdinis žodynas. Nukopijuokite į zodynas.txt ir papildykite savo įrašų
+# vardais, vietovėmis ir terminais (po vieną eilutėje, # – komentaras).
+# zodynas.txt į git nekeliamas, nes jame būna tikri žmonių vardai.
+Vardenis Pavardenis
+Ukmergė
+įvietintas teatras
+generalinė repeticija
+kūrybinės dirbtuvės
+refleksija
