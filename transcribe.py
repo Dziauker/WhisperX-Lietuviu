@@ -76,6 +76,9 @@ def main():
     ap.add_argument("--diarize", action="store_true", help="Atskirti kalbėtojus (reikia HF_TOKEN)")
     ap.add_argument("--speakers", type=int, help="Tikslus kalbėtojų skaičius (jei žinomas)")
     ap.add_argument("--force", action="store_true", help="Perrašyti jau esamas transkripcijas")
+    ap.add_argument("--prompt-file", default=str(HERE / "zodynas.txt"),
+                    help="Vardų ir sąvokų žodynas atpažinimui pagerinti (numatyta: zodynas.txt)")
+    ap.add_argument("--beam-size", type=int, default=5)
     args = ap.parse_args()
 
     files = collect(args.inputs)
@@ -101,8 +104,16 @@ def main():
     compute = args.compute_type if device == "cuda" else "int8"
     print(f"Įrenginys: {device}, modelis: {args.model}, failų: {len(jobs)}")
 
+    asr_options = {"beam_size": args.beam_size, "condition_on_previous_text": False}
+    pf = Path(args.prompt_file)
+    if pf.exists():
+        words = [w.strip() for w in pf.read_text(encoding="utf-8").splitlines()
+                 if w.strip() and not w.startswith("#")]
+        if words:
+            asr_options["initial_prompt"] = ", ".join(words) + "."
+            print(f"Žodynas: {len(words)} įrašų iš {pf.name}")
     model = whisperx.load_model(args.model, device, compute_type=compute, language=args.language,
-                                vad_method="silero")
+                                vad_method="silero", asr_options=asr_options)
     diarizer = None
     if args.diarize:
         tok = hf_token()
